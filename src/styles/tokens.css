@@ -1,0 +1,41 @@
+/* 색상과 간격 기준입니다. 기존 ATELIER FUTURA 사이트와 같은 값을 씁니다. */
+:root {
+  color-scheme: light;
+  --bg: #f7f7f4;
+  --surface: #efefeb;
+  --ink: #202020;
+  --muted: #62665f;
+  --silver: #c4c8ce;
+  --lime: #cdf34b;
+  --line: #d8dad4;
+  --danger: #a52f20;
+  --font: Arial, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --gutter: 22px;
+  --section-space: 56px;
+  --max: 1320px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111310;
+  --surface: #1c1f19;
+  --ink: #f3f5ee;
+  --muted: #b5bbaf;
+  --line: #383e31;
+  --silver: #959b94;
+  --danger: #ffb6a6;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 36px;
+    --section-space: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 56px;
+    --section-space: 96px;
+  }
+}

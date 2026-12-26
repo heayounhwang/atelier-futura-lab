@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="패션 실무자의 관점에서 시도하고, 오류와 수정까지 기록하는 ATELIER FUTURA의 실험 기록장입니다."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ATELIER FUTURA LAB</title>
+    <script>
+      // 화면을 그리기 전에 테마를 정해 깜빡임을 막습니다. 저장한 선택이 없으면 기기 설정을 따릅니다.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('atelier-futura-lab-theme');
+        } catch (error) {
+          // 저장소가 막힌 브라우저에서는 기기 설정만 따릅니다.
+        }
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

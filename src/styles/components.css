@@ -1,0 +1,488 @@
+/* src/components의 컴포넌트가 쓰는 스타일입니다. */
+
+/* Button */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #20202018;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--lime);
+  color: #202020;
+}
+
+.button--secondary {
+  border-color: var(--silver);
+}
+
+.button--danger {
+  border-color: currentColor;
+  color: var(--danger);
+}
+
+/* Loading과 Button의 진행 표시 */
+.spinner {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner--large {
+  font-size: 30px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Tag */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.tag--outline {
+  border-color: var(--silver);
+  color: var(--muted);
+}
+
+.tag--lime {
+  background: var(--lime);
+  color: #202020;
+}
+
+.tag--ink {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Loading, ErrorState, EmptyState는 같은 틀을 씁니다. */
+.state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 280px;
+  padding: 40px 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.state--error {
+  border-color: var(--danger);
+}
+
+.state__title {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.state .button {
+  margin-top: 14px;
+}
+
+/* PageHeading */
+.page-heading {
+  margin-bottom: 44px;
+}
+
+.page-heading__row {
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.page-heading__side {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* TextField, SelectField */
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* 선택칸에는 안내 문구 줄이 없으므로 그만큼 아래를 띄워 간격을 맞춥니다. */
+.field-row {
+  display: grid;
+  gap: 30px 20px;
+  margin-bottom: 30px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field label span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 11px 14px;
+  border: 1px solid var(--silver);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-width: 2px;
+  outline-offset: 2px;
+}
+
+.has-error {
+  border-color: var(--danger);
+}
+
+/* 안내 문구가 오류로 바뀌어도 아래 칸이 밀리지 않게 한 줄 높이를 비워 둡니다. */
+.field__message {
+  min-height: 1.85em;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field__message--error,
+.form-error {
+  color: var(--danger);
+}
+
+.form-error {
+  margin-bottom: 20px;
+  padding-left: 14px;
+  border-left: 3px solid currentColor;
+}
+
+/* ConfirmDialog */
+.dialog {
+  width: min(460px, calc(100% - var(--gutter) * 2));
+  padding: 32px;
+  border: 1px solid var(--silver);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: #111310a6;
+}
+
+.dialog h2 {
+  font-size: 22px;
+}
+
+.dialog p {
+  margin-top: 12px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.dialog .actions {
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+/* Toast */
+.toast-region {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 20;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 10px 10px 20px;
+  border-left: 5px solid var(--lime);
+  background: var(--ink);
+  color: var(--bg);
+  animation: page-in 0.3s ease backwards;
+}
+
+.toast button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.toast button:focus-visible {
+  outline-color: var(--lime);
+  outline-offset: -4px;
+}
+
+/* ExperimentItem: 화면이 아니라 자신이 놓인 칸의 너비에 맞춰 배치가 바뀝니다. */
+.item-list,
+.preview {
+  container-type: inline-size;
+}
+
+.item-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.item-list a {
+  display: block;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'category status'
+    'body body'
+    'date date';
+  align-items: center;
+  gap: 10px 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.item__category {
+  grid-area: category;
+}
+
+.item__body {
+  grid-area: body;
+}
+
+.item__body p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.item__status {
+  grid-area: status;
+}
+
+.item__date {
+  grid-area: date;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.item-list a:hover h3,
+.item-list a:focus-visible h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+@container (min-width: 720px) {
+  .item {
+    grid-template-columns: 130px 1fr 80px 100px;
+    grid-template-areas: 'category body status date';
+    gap: 32px;
+    padding: 28px 0;
+  }
+
+  .item__date {
+    text-align: right;
+  }
+}
+
+/* ExperimentFilters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.filters__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--silver);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--ink);
+}
+
+.filter[aria-pressed='true'] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: #202020;
+}
+
+.filters__search {
+  flex: 1 1 260px;
+  min-height: 46px;
+  padding-block: 8px;
+  font-size: 15px;
+}
+
+/* ExperimentRecord */
+.record {
+  border-top: 1px solid var(--silver);
+}
+
+.record__row {
+  display: grid;
+  gap: 10px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.record__row dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.record__row dd {
+  max-width: 760px;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.record__row .record__empty {
+  color: var(--muted);
+}
+
+.record__row--question dd {
+  font-size: clamp(19px, 1.9vw, 25px);
+  letter-spacing: -0.04em;
+  line-height: 1.6;
+}
+
+/* 라임은 전문가의 판단을 표시하는 색입니다. */
+.record__row--judgment dd {
+  padding-left: 18px;
+  border-left: 4px solid var(--lime);
+}
+
+@media (min-width: 640px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .filters__search {
+    max-width: 340px;
+  }
+
+  .record__row {
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+  }
+
+  .page-heading__row {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 48px;
+  }
+
+  .page-heading__side {
+    justify-items: end;
+    max-width: 360px;
+    text-align: right;
+  }
+}
